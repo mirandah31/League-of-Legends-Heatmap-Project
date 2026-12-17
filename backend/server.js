@@ -56,7 +56,6 @@ app.get("/matches/:puuid", async (req, res) => {
 
 app.get("/match/timeline/:matchId", async (req, res) => {
   const match = req.params.matchId;
-  await sleep(1);
   const response = await fetch(
     `${BASE_URL}/lol/match/v5/matches/${match}/timeline?api_key=${process.env.RIOT_API_KEY}`,
   );

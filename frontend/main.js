@@ -1,6 +1,6 @@
-import { getPlayerPos, heatmapId } from "./api.js";
+import { getPlayerPos, heatmapId, validMatches } from "./api.js";
 
-const canvas = document.querySelector("canvas");
+const canvas = document.querySelector("#mapCanvas");
 
 const width = 600;
 const height = 600;
@@ -25,32 +25,56 @@ img.onload = function () {
   //hasHeatmap()
 };
 
+const heatmap = h337.create({
+  container: document.getElementById("heatmapContainer"),
+  radius: 20,
+  blur: 0.4,
+  minOpacity: 0.1,
+  gradient: {
+    ".2": "blue",
+    ".3": "green",
+    ".4": "yellow",
+    ".6": "orange",
+    ".9": "red",
+  },
+});
+
+console.log(
+  document.getElementById("heatmapContainer").getBoundingClientRect(),
+);
+
 const displayPos = async (summonerName, tagLine) => {
   try {
-    c.clearRect(0, 0, canvas.width, canvas.height);
     c.drawImage(img, 0, 0, width * dpi, height * dpi);
 
     let matchPos = await getPlayerPos(summonerName, tagLine);
-    let m = 0.047;
+    let m = 0.0385;
 
     let newPosList = [];
 
     for (let i = 0; i < matchPos.length; i++) {
       let newPos = [];
       for (let p = 0; p < matchPos[i].length; p++) {
-        let x = matchPos[i][p].x;
-        let y = matchPos[i][p].y;
+        let x = Math.round(matchPos[i][p].x * m);
+        let y = Math.round((16000 - matchPos[i][p].y) * m);
 
-        //m is used to resize the coords to fit canvas, and 16000-y because I have to flip y coords
-        let newX = x * m;
-        let newY = (16000 - y) * m;
-        newPosList.push({ newX, newY });
+        newPosList.push({ x, y, value: 1 });
       }
     }
-    for (let p = 0; p < newPosList.length; p++) {
-      c.fillStyle = "rgb(38, 0, 255)";
-      c.fillRect(newPosList[p].newX, newPosList[p].newY, 15, 15);
-    }
+
+    console.log(newPosList.slice(0, 5));
+    console.log("Max X:", Math.max(...newPosList.map((p) => p.x)));
+    console.log("Max Y:", Math.max(...newPosList.map((p) => p.y)));
+
+    const allPos = newPosList.flat();
+
+    console.log("checking: ", allPos);
+    heatmap.setData({
+      min: 0,
+      max: 9,
+      data: allPos,
+    });
+    console.log(document.querySelector("#heatmapContainer canvas"));
 
     localStorage.setItem(heatmapKey, JSON.stringify(newPosList));
   } catch {
@@ -77,6 +101,7 @@ form.addEventListener("submit", async (e) => {
     console.error(error);
   } finally {
     loader.textContent = "";
+    matchesDisplayed.textContent = validMatches + " matches displayed";
   }
 });
 
@@ -86,7 +111,7 @@ const hasHeatmap = () => {
   if (cache) {
     const newPosList = JSON.parse(cache);
     for (let p = 0; p < newPosList.length; p++) {
-      c.fillStyle = "rgb(38, 0, 255)";
+      c.fillStyle = "rgba(255, 55, 0, 0.69)";
       c.fillRect(newPosList[p].newX, newPosList[p].newY, 10, 10);
     }
   }

@@ -1,8 +1,10 @@
 const GAME_MODE = "CLASSIC";
 const STARTING_SIDE = 100;
 const PLAYER_ROLE = "BOTTOM";
+let validMatches = 0;
 
 const errorText = document.getElementById("errorMessage");
+const matchesDisplayed = document.getElementById("matchesDisplayed");
 
 const getPuuid = async (summonerName, tagLine) => {
   try {
@@ -167,6 +169,9 @@ const filterBy = async (
       match_info.starting === startingSide
     ) {
       valid = true;
+      if (valid) {
+        validMatches += 1;
+      }
     }
     console.log(valid);
     return valid;
@@ -178,6 +183,7 @@ const filterBy = async (
 //add cache
 export const getPlayerPos = async (summonerName, tagLine) => {
   try {
+    validMatches = 0;
     let matchPos = [];
     let matchIds = await getMatches(summonerName, tagLine);
     let posList = null;
@@ -202,6 +208,7 @@ export const getPlayerPos = async (summonerName, tagLine) => {
       }
     }
     console.log(matchPos);
+    console.log(validMatches + " matches displayed");
     return matchPos;
   } catch (error) {
     console.error("Error fetching player positions:", error);
@@ -217,3 +224,4 @@ export const heatmapId = (summonerName, tagLine) => {
 };
 
 heatmapId();
+export { validMatches };

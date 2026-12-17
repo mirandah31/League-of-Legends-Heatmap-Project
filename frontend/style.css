@@ -6,3 +6,31 @@
 h1{
     color:rgb(0, 0, 0);
 }
+
+.map-container {
+    position: relative;
+    width: 600px;
+    height: 600px;
+}
+
+.map-container canvas {
+    position: absolute;
+    /* top: 0;
+    left: 0; */
+}
+
+#heatmapCanvas {
+    background: transparent;
+}
+
+#heatmapContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 600px;
+    height: 600px;
+    background: transparent;
+}
+#heatmapContainer canvas {
+    background: transparent;
+}

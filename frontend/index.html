@@ -13,21 +13,36 @@
 </head>
 <body>
     <div>
-        <h1>League of Legends Coordinates Heatmap</h1>
+        <h1>League of Legends Heatmap</h1>
+        <h3>Starting side: BLUE</h2>
     </div>
     <form id="player-info">
         <input id="summonerName" input type="text" placeholder="summonerName#tag">
+        <select name="roles" id="selectRole">
+            <option value="" disabled selected hidden>Select a role</option>
+            <option value="top">TOP</option>
+            <option value="jungle">JUNGLE</option>
+            <option value="mid">MID</option>
+            <option value="bottom">BOT</option>
+            <option value="utility">SUPPORT</option>
+        </select>
         <button type="submit" id="generateImg">Generate Heatmap</button>
     </form>
     <div>
         <p id="errorMessage"></p>
         <p id="loader"></p>
+        <p id="matchesDisplayed"></p>
         
     </div>
     <br></br>
 
-    <canvas></canvas>
+    <div class="map-container">
+        <canvas id="mapCanvas"></canvas>
+        <div id="heatmapContainer"></div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/heatmap.js@2.0.5/build/heatmap.min.js"></script>
     <script type="module" src="main.js"></script>
-    <script type="module" src="api.js"></script>   
+    <script type="module" src="api.js"></script>
 </body>
 </html>

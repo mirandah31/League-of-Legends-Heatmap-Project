@@ -13,18 +13,18 @@
 </head>
 <body>
     <div>
-        <h1>League of Legends Heatmap</h1>
+        <h1>League of Legends: Summoners Rift Heatmap</h1>
         <h3>Starting side: BLUE</h2>
     </div>
     <form id="player-info">
         <input id="summonerName" input type="text" placeholder="summonerName#tag">
-        <select name="roles" id="selectRole">
+        <select name="roles" id="selectRole" required>
             <option value="" disabled selected hidden>Select a role</option>
-            <option value="top">TOP</option>
-            <option value="jungle">JUNGLE</option>
-            <option value="mid">MID</option>
-            <option value="bottom">BOT</option>
-            <option value="utility">SUPPORT</option>
+            <option value="TOP">TOP</option>
+            <option value="JUNGLE">JUNGLE</option>
+            <option value="MID">MID</option>
+            <option value="BOTTOM">BOT</option>
+            <option value="UTILITY">SUPPORT</option>
         </select>
         <button type="submit" id="generateImg">Generate Heatmap</button>
     </form>

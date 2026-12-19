@@ -7,7 +7,6 @@ const rateLimit = require("express-rate-limit");
 require("dotenv").config();
 const app = express();
 
-//revisit this - i might not need it?
 let limiter1 = rateLimit({
   max: 100,
   windowMs: 2 * 60 * 1000,

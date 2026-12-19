@@ -22,7 +22,6 @@ img.src = "../Assets/minimap.png";
 
 img.onload = function () {
   c.drawImage(img, 0, 0, width * dpi, height * dpi);
-  //hasHeatmap()
 };
 
 const heatmap = h337.create({
@@ -43,11 +42,11 @@ console.log(
   document.getElementById("heatmapContainer").getBoundingClientRect(),
 );
 
-const displayPos = async (summonerName, tagLine) => {
+const displayPos = async (summonerName, tagLine, summonerRole) => {
   try {
     c.drawImage(img, 0, 0, width * dpi, height * dpi);
 
-    let matchPos = await getPlayerPos(summonerName, tagLine);
+    let matchPos = await getPlayerPos(summonerName, tagLine, summonerRole);
     let m = 0.0385;
 
     let newPosList = [];
@@ -85,18 +84,22 @@ const displayPos = async (summonerName, tagLine) => {
 const form = document.getElementById("player-info");
 const loader = document.getElementById("loader");
 const playerNameInput = document.getElementById("summonerName");
+const playerRoles = document.getElementById("selectRole");
+
 const errorText = document.getElementById("errorMessage");
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  matchesDisplayed.textContent = "";
   try {
     const [summonerName, tagLine] = playerNameInput.value.split("#");
     if (!tagLine) {
       errorText.textContent = "Please enter a valid summoner user";
       throw new Error(errorText.textContent);
     }
+    const summonerRole = await playerRoles.value;
     loader.textContent = "generating heatmap...";
-    await displayPos(summonerName, tagLine);
+    await displayPos(summonerName, tagLine, summonerRole);
   } catch (error) {
     console.error(error);
   } finally {
@@ -104,15 +107,3 @@ form.addEventListener("submit", async (e) => {
     matchesDisplayed.textContent = validMatches + " matches displayed";
   }
 });
-
-const hasHeatmap = () => {
-  //its not working bc now its a list within a list, soooo its gonna be like newPosList[][]
-  const cache = localStorage.getItem(heatmapKey);
-  if (cache) {
-    const newPosList = JSON.parse(cache);
-    for (let p = 0; p < newPosList.length; p++) {
-      c.fillStyle = "rgba(255, 55, 0, 0.69)";
-      c.fillRect(newPosList[p].newX, newPosList[p].newY, 10, 10);
-    }
-  }
-};

@@ -1,10 +1,19 @@
+body{
+    display: grid;
+    place-items: center;
+}
+
 *{
-    background:rgb(255, 255, 255);
+    background:rgb(238, 235, 231);
     font-family:monospace;
 }
 
 h1{
     color:rgb(0, 0, 0);
+}
+
+h3{
+    color:rgb(39, 68, 235)
 }
 
 .map-container {
@@ -15,13 +24,8 @@ h1{
 
 .map-container canvas {
     position: absolute;
-    /* top: 0;
-    left: 0; */
 }
 
-#heatmapCanvas {
-    background: transparent;
-}
 
 #heatmapContainer {
     position: absolute;
@@ -33,4 +37,8 @@ h1{
 }
 #heatmapContainer canvas {
     background: transparent;
+}
+
+#player-info select, #player-info input, #player-info button, #player-info select option{
+    background-color: white
 }

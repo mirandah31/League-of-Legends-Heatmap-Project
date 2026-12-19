@@ -181,7 +181,7 @@ const filterBy = async (
 };
 
 //add cache
-export const getPlayerPos = async (summonerName, tagLine) => {
+export const getPlayerPos = async (summonerName, tagLine, summonerRole) => {
   try {
     validMatches = 0;
     let matchPos = [];
@@ -194,7 +194,7 @@ export const getPlayerPos = async (summonerName, tagLine) => {
         tagLine,
         matchIds[match],
         GAME_MODE,
-        PLAYER_ROLE,
+        summonerRole,
         STARTING_SIDE,
       );
       if (isValid) {
@@ -207,6 +207,7 @@ export const getPlayerPos = async (summonerName, tagLine) => {
         matchPos.push(posList);
       }
     }
+    console.log(summonerRole);
     console.log(matchPos);
     console.log(validMatches + " matches displayed");
     return matchPos;
@@ -215,13 +216,11 @@ export const getPlayerPos = async (summonerName, tagLine) => {
   }
 };
 
-//function - creating a key player name, role, starting side
-
 export const heatmapId = (summonerName, tagLine) => {
   let id = `${summonerName}#${tagLine} ${PLAYER_ROLE} ${STARTING_SIDE}`;
   console.log(id);
   return id;
 };
-
 heatmapId();
+
 export { validMatches };

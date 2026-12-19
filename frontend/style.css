@@ -5,15 +5,11 @@ body{
 
 *{
     background:rgb(238, 235, 231);
-    font-family:monospace;
+    font-family:Garamond;
 }
 
 h1{
     color:rgb(0, 0, 0);
-}
-
-h3{
-    color:rgb(39, 68, 235)
 }
 
 .map-container {
@@ -39,6 +35,26 @@ h3{
     background: transparent;
 }
 
+#player-info {
+    display: flex;
+    gap:10px
+}
+
 #player-info select, #player-info input, #player-info button, #player-info select option{
-    background-color: white
+    background-color: white;
+    padding: 0.55em 1.3em;
+    font-size: 15px
+}
+
+#player-info button {
+    border-radius: 10px;
+    background-color:rgb(238, 236, 178)
+}
+
+#player-info input {
+    width: 170px
+}
+
+#mapCanvas, #heatmapContainer canvas{
+    border-radius: 20px;
 }

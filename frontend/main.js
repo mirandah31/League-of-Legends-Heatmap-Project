@@ -66,8 +66,6 @@ const displayPos = async (summonerName, tagLine, summonerRole) => {
     console.log("Max Y:", Math.max(...newPosList.map((p) => p.y)));
 
     const allPos = newPosList.flat();
-
-    console.log("checking: ", allPos);
     heatmap.setData({
       min: 0,
       max: 9,
@@ -87,12 +85,15 @@ const playerNameInput = document.getElementById("summonerName");
 const playerRoles = document.getElementById("selectRole");
 
 const errorText = document.getElementById("errorMessage");
+let valid;
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  valid = false;
   matchesDisplayed.textContent = "";
   try {
-    const [summonerName, tagLine] = playerNameInput.value.split("#");
+    const playerInput = playerNameInput.value.toLowerCase();
+    const [summonerName, tagLine] = playerInput.split("#");
     if (!tagLine) {
       errorText.textContent = "Please enter a valid summoner user";
       throw new Error(errorText.textContent);
@@ -100,10 +101,13 @@ form.addEventListener("submit", async (e) => {
     const summonerRole = await playerRoles.value;
     loader.textContent = "generating heatmap...";
     await displayPos(summonerName, tagLine, summonerRole);
+    valid = true;
   } catch (error) {
     console.error(error);
   } finally {
     loader.textContent = "";
-    matchesDisplayed.textContent = validMatches + " matches displayed";
+    if (valid) {
+      matchesDisplayed.textContent = validMatches + " matches displayed";
+    }
   }
 });

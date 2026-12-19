@@ -21,10 +21,38 @@ A web application that visualizes player movement patterns across League of Lege
 
 
 ## Setup
-1. Clone the repository.
-2. Run npm install.
-3. Create a .env file and add your Riot API key.
-4. Run npm start.
+
+1. Clone the repository:
+   ```bash
+   git clone YOUR_REPOSITORY_URL
+   cd League-of-Legends-Heatmap-Project
+   ```
+
+2. Navigate to the backend directory and install dependencies:
+   ```bash
+   cd backend
+   npm install
+   ```
+
+3. Create a `.env` file inside the `backend` directory and add your Riot Games API key:
+   ```env
+   RIOT_API_KEY=your_api_key_here
+   ```
+
+4. Start the backend server:
+   ```bash
+   npm start
+   ```
+
+5. Open a separate terminal in the project root directory and start the frontend server:
+   ```bash
+   python -m http.server 5500
+   ```
+
+6. Open the application in your browser:
+   ```
+   http://localhost:5500/frontend/
+   ```
 
 ## Future Improvements
 - API rate-limit handling.
